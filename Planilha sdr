@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Francisco Investe · SDR</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:      #022826;
+  --surface: #03332e;
+  --card:    #04403a;
+  --rim:     #0a5248;
+  --gold:    #ebb271;
+  --gold2:   #d4955a;
+  --cream:   #ffefdc;
+  --cream2:  #f5e0c4;
+  --fog:     #7aaa9f;
+  --muted:   #3d7870;
+  --red:     #e05c3a;
+  --white:   #ffffff;
+  --r:       14px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--cream);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+body::after{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity:.04;pointer-events:none;z-index:9999;
+}
+.shell{max-width:520px;margin:0 auto;padding:0 0 110px;}
+ 
+/* HEADER */
+.topbar{
+  padding:22px 20px 0;
+  display:flex;align-items:center;justify-content:space-between;
+  animation:fadeDown .45s ease both;
+}
+.brand{display:flex;align-items:center;gap:11px;}
+.brand-logo{
+  width:40px;height:40px;border-radius:50%;
+  background:var(--surface);
+  border:1.5px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  box-shadow:0 0 12px rgba(235,178,113,.2);
+}
+.brand-logo-f{
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;font-weight:700;color:var(--gold);
+  line-height:1;
+}
+.brand-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:21px;font-weight:700;line-height:1;
+  color:var(--cream);letter-spacing:.3px;
+}
+.brand-name em{color:var(--gold);font-style:normal;}
+.brand-sub{
+  font-size:9px;font-weight:600;letter-spacing:2.5px;
+  text-transform:uppercase;color:var(--muted);margin-top:3px;
+}
+.week-pill{
+  display:flex;align-items:center;gap:5px;
+  background:var(--surface);border:1px solid var(--rim);
+  border-radius:99px;padding:5px 12px;
+}
+.week-pill button{
+  background:none;border:none;color:var(--muted);
+  cursor:pointer;font-size:15px;line-height:1;padding:0 1px;transition:color .15s;
+}
+.week-pill button:hover{color:var(--gold);}
+.week-pill span{
+  font-family:'DM Mono',monospace;
+  font-size:10px;font-weight:500;color:var(--fog);white-space:nowrap;
+}
+ 
+/* NAV */
+.nav{
+  display:flex;gap:4px;padding:14px 20px 0;
+  animation:fadeDown .45s .07s ease both;
+}
+.nav-btn{
+  flex:1;padding:9px 4px;
+  background:transparent;border:1.5px solid var(--rim);
+  border-radius:9px;
+  font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;
+  color:var(--muted);cursor:pointer;transition:all .2s;letter-spacing:.3px;
+}
+.nav-btn.active{background:var(--gold);border-color:var(--gold);color:var(--bg);}
+.nav-btn:not(.active):hover{border-color:var(--fog);color:var(--cream);}
+ 
+/* SECTIONS */
+.section{display:none;padding:16px 20px 0;animation:fadeUp .3s ease both;}
+.section.active{display:block;}
+ 
+/* RANKING */
+.ranking-card{
+  background:var(--surface);border:1px solid var(--rim);
+  border-radius:var(--r);padding:18px;margin-bottom:14px;
+  position:relative;overflow:hidden;
+}
+.ranking-card::before{
+  content:'F';position:absolute;right:-2px;top:50%;
+  transform:translateY(-50%);
+  font-family:'Cormorant Garamond',serif;font-size:100px;font-weight:700;
+  color:var(--rim);line-height:1;pointer-events:none;
+}
+.ranking-label{
+  font-size:9px;font-weight:600;letter-spacing:2px;
+  text-transform:uppercase;color:var(--muted);margin-bottom:12px;
+}
+.ranking-row{display:flex;}
+.rank-item{flex:1;padding:0 6px;}
+.rank-item:first-child{border-right:1px solid var(--rim);padding-right:14px;}
+.rank-item:last-child{padding-left:14px;}
+.rank-pos{font-size:9px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--fog);margin-bottom:3px;}
+.rank-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px;font-weight:700;color:var(--cream);margin-bottom:2px;
+}
+.rank-pts{font-family:'DM Mono',monospace;font-size:26px;font-weight:500;color:var(--gold);line-height:1;}
+.rank-pts-lbl{font-size:10px;color:var(--muted);margin-left:2px;}
+.rank-prize{
+  display:inline-flex;align-items:center;gap:3px;margin-top:6px;
+  background:rgba(235,178,113,.12);border:1px solid rgba(235,178,113,.3);
+  color:var(--gold);font-size:10px;font-weight:600;
+  padding:2px 9px;border-radius:99px;
+}
+.rank-warn{
+  display:inline-flex;align-items:center;gap:3px;margin-top:6px;
+  background:rgba(224,92,58,.1);border:1px solid rgba(224,92,58,.25);
+  color:var(--red);font-size:10px;font-weight:600;
+  padding:2px 9px;border-radius:99px;
+}
+.rank-no-prize{font-size:10px;color:var(--muted);margin-top:6px;}
+ 
+/* SDR CARD */
+.sdr-wrap{margin-bottom:12px;}
+.sdr-header-row{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:8px;padding:0 2px;
+}
+.sdr-chip{display:flex;align-items:center;gap:8px;}
+.sdr-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+.dot-A{background:var(--gold);}
+.dot-B{background:#7dd4c0;}
+.sdr-chip-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px;font-weight:700;color:var(--cream);
+}
+.rename-btn{
+  background:none;border:none;cursor:pointer;
+  color:var(--muted);font-size:13px;padding:2px 4px;
+  transition:color .15s;line-height:1;margin-left:1px;
+}
+.rename-btn:hover{color:var(--gold);}
+.rename-input{
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px;font-weight:700;color:var(--cream);
+  background:transparent;border:none;
+  border-bottom:1.5px solid var(--gold);
+  outline:none;width:140px;padding:0 0 2px;
+}
+.qual-badge{
+  font-size:9px;font-weight:600;letter-spacing:1.5px;
+  text-transform:uppercase;padding:3px 9px;border-radius:99px;
+}
+.qual-ok{background:rgba(235,178,113,.12);color:var(--gold);}
+.qual-no{background:rgba(224,92,58,.1);color:var(--red);}
+ 
+.sdr-card{
+  background:var(--surface);border:1px solid var(--rim);
+  border-radius:var(--r);overflow:hidden;
+}
+.stats-row{display:flex;}
+.stat{
+  flex:1;text-align:center;padding:13px 6px;
+  border-right:1px solid var(--rim);
+}
+.stat:last-child{border-right:none;}
+.stat-n{
+  font-family:'DM Mono',monospace;
+  font-size:28px;font-weight:500;line-height:1;margin-bottom:4px;
+}
+.c-gold{color:var(--gold);}
+.c-teal{color:#7dd4c0;}
+.c-cream{color:var(--cream);}
+.stat-lbl{font-size:9px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);}
+ 
+.earn-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:9px 15px;border-bottom:1px solid var(--rim);font-size:12px;
+}
+.earn-row:last-child{border-bottom:none;}
+.earn-desc{color:var(--fog);}
+.earn-val{font-family:'DM Mono',monospace;font-weight:500;color:var(--cream);}
+.earn-total-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:11px 15px;background:rgba(235,178,113,.06);
+}
+.earn-total-label{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
+.earn-total-val{font-family:'DM Mono',monospace;font-size:19px;font-weight:500;}
+ 
+/* QUICK ADD */
+.quick-add{
+  background:var(--surface);border:1px solid var(--rim);
+  border-radius:var(--r);padding:16px;margin-top:14px;
+}
+.qa-label{
+  font-size:9px;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;color:var(--muted);margin-bottom:12px;
+}
+.qa-sdr-tabs{display:flex;gap:6px;margin-bottom:12px;}
+.qa-sdr-btn{
+  flex:1;padding:8px;border-radius:8px;
+  border:1.5px solid var(--rim);
+  font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;
+  color:var(--muted);cursor:pointer;background:transparent;transition:all .2s;
+}
+.qa-sdr-btn.sel-A{background:rgba(235,178,113,.12);border-color:var(--gold);color:var(--gold);}
+.qa-sdr-btn.sel-B{background:rgba(125,212,192,.1);border-color:#7dd4c0;color:#7dd4c0;}
+.qa-row{display:flex;gap:8px;margin-bottom:10px;}
+.qa-field{display:flex;flex-direction:column;gap:5px;flex:1;}
+.qa-field label{font-size:9px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;font-weight:600;}
+.qa-input{
+  background:var(--bg);border:1.5px solid var(--rim);
+  border-radius:9px;color:var(--cream);
+  font-family:'DM Sans',sans-serif;font-size:14px;
+  padding:9px 11px;outline:none;transition:border-color .2s;width:100%;
+}
+.qa-input:focus{border-color:var(--gold);}
+.qa-input::placeholder{color:var(--muted);}
+input[type="date"].qa-input,input[type="time"].qa-input{color-scheme:dark;}
+.qa-types{display:flex;gap:6px;margin-bottom:12px;}
+.qa-type{
+  flex:1;padding:9px 4px;border-radius:8px;
+  border:1.5px solid var(--rim);
+  font-size:11px;font-weight:600;letter-spacing:.3px;
+  color:var(--muted);cursor:pointer;background:transparent;
+  transition:all .2s;text-align:center;
+}
+.qa-type.t-agendada.sel{background:rgba(122,170,159,.15);border-color:var(--fog);color:var(--cream);}
+.qa-type.t-compareceu.sel{background:rgba(235,178,113,.12);border-color:var(--gold);color:var(--gold);}
+.qa-type.t-vendeu.sel{background:rgba(255,239,220,.1);border-color:var(--cream2);color:var(--cream);}
+.qa-submit{
+  width:100%;padding:12px;border-radius:9px;
+  background:var(--gold);border:none;
+  font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;
+  color:var(--bg);cursor:pointer;
+  transition:transform .1s,opacity .2s;letter-spacing:.3px;
+}
+.qa-submit:hover{opacity:.88;}
+.qa-submit:active{transform:scale(.98);}
+ 
+/* LOG */
+.log-header{
+  font-size:9px;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;color:var(--muted);
+  padding:14px 0 10px;
+}
+.log-item{
+  background:var(--surface);border:1px solid var(--rim);
+  border-radius:10px;margin-bottom:8px;
+  animation:fadeUp .25s ease both;overflow:hidden;
+}
+.log-item-main{
+  display:flex;align-items:center;gap:10px;
+  padding:11px 13px;
+}
+.log-sdr-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.log-info{flex:1;min-width:0;}
+.log-lead{font-size:14px;font-weight:500;color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.log-meta{font-size:10px;color:var(--fog);margin-top:2px;}
+.log-sched{font-size:10px;color:var(--gold);margin-top:2px;}
+.log-actions{display:flex;align-items:center;gap:5px;flex-shrink:0;}
+.log-badge{
+  font-size:9px;font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;padding:3px 7px;border-radius:5px;white-space:nowrap;
+}
+.b-agendada{background:rgba(122,170,159,.15);color:var(--fog);}
+.b-compareceu{background:rgba(235,178,113,.15);color:var(--gold);}
+.b-vendeu{background:rgba(255,239,220,.12);color:var(--cream);}
+.log-pts{
+  font-family:'DM Mono',monospace;font-size:12px;
+  font-weight:500;color:var(--gold);white-space:nowrap;
+}
+.log-del{
+  background:none;border:none;color:var(--rim);
+  cursor:pointer;font-size:16px;padding:2px;transition:color .15s;
+}
+.log-del:hover{color:var(--red);}
+.edit-toggle{
+  background:none;border:none;color:var(--muted);
+  cursor:pointer;font-size:15px;padding:1px 3px;
+  transition:color .15s;
+}
+.edit-toggle:hover{color:var(--gold);}
+.wknd-tag{
+  font-size:9px;font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;padding:2px 6px;border-radius:4px;
+  background:rgba(255,239,220,.08);color:var(--cream2);white-space:nowrap;
+}
+/* edit strip */
+.log-edit-strip{
+  display:none;
+  padding:10px 13px 12px;
+  border-top:1px solid var(--rim);
+  background:rgba(2,40,38,.6);
+  gap:7px;flex-wrap:wrap;align-items:center;
+}
+.log-edit-strip.open{display:flex;}
+.edit-lbl{font-size:9px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;font-weight:600;width:100%;}
+.edit-btn{
+  padding:6px 13px;border-radius:7px;
+  border:1.5px solid var(--rim);
+  font-size:11px;font-weight:600;color:var(--muted);
+  background:transparent;cursor:pointer;transition:all .2s;
+}
+.edit-btn:hover{border-color:var(--gold);color:var(--gold);background:rgba(235,178,113,.1);}
+ 
+.empty-state{text-align:center;padding:44px 20px;color:var(--muted);font-size:13px;}
+.empty-state .emoji{font-size:32px;margin-bottom:10px;}
+ 
+/* MENSAL */
+.month-nav{
+  display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;
+}
+.month-nav button{
+  background:var(--surface);border:1px solid var(--rim);
+  color:var(--fog);width:34px;height:34px;border-radius:8px;
+  cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;
+  transition:all .15s;
+}
+.month-nav button:hover{border-color:var(--gold);color:var(--gold);}
+.month-nav span{
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px;font-weight:700;color:var(--cream);
+}
+.section-title{
+  font-size:9px;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;color:var(--muted);margin-bottom:11px;
+}
+.profit-block{
+  background:var(--surface);border:1px solid var(--rim);
+  border-radius:var(--r);padding:16px;margin-bottom:14px;
+}
+.profit-block h4{
+  font-family:'Cormorant Garamond',serif;
+  font-size:16px;font-weight:700;color:var(--cream);margin-bottom:11px;
+}
+.profit-input{
+  width:100%;background:var(--bg);
+  border:1.5px solid var(--rim);border-radius:9px;
+  color:var(--gold);font-family:'DM Mono',monospace;
+  font-size:20px;font-weight:500;padding:10px 13px;outline:none;
+  transition:border-color .2s;
+}
+.profit-input:focus{border-color:var(--gold);}
+.profit-input::placeholder{color:var(--rim);}
+.tier-row{display:flex;gap:7px;margin-top:12px;flex-wrap:nowrap;}
+.tier{
+  flex:1;min-width:0;
+  background:var(--bg);border:1.5px solid var(--rim);
+  border-radius:9px;padding:11px 4px;text-align:center;transition:all .2s;
+}
+.tier.hit{border-color:var(--gold);background:rgba(235,178,113,.07);}
+.tier-target{font-size:9px;color:var(--fog);letter-spacing:.5px;text-transform:uppercase;margin-bottom:3px;}
+.tier-prize{font-family:'DM Mono',monospace;font-size:13px;font-weight:500;color:var(--gold);}
+.tier-check{font-size:10px;color:var(--gold);margin-top:4px;font-weight:700;}
+.sdr-monthly{
+  background:var(--surface);border:1px solid var(--rim);
+  border-radius:var(--r);padding:16px;margin-bottom:12px;
+}
+.sdr-monthly h4{
+  display:flex;align-items:center;gap:8px;
+  font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:700;color:var(--cream);margin-bottom:14px;
+}
+.prog-item{margin-bottom:12px;}
+.prog-top{display:flex;justify-content:space-between;font-size:11px;margin-bottom:5px;}
+.prog-desc{color:var(--fog);}
+.prog-count{font-family:'DM Mono',monospace;font-weight:500;}
+.prog-bar{height:4px;background:var(--bg);border-radius:99px;overflow:hidden;}
+.prog-fill{height:100%;border-radius:99px;transition:width .6s cubic-bezier(.4,0,.2,1);}
+.fill-A{background:linear-gradient(90deg,var(--gold2),var(--gold));}
+.fill-B{background:linear-gradient(90deg,#3da898,#7dd4c0);}
+.m-earn-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:7px 0;border-bottom:1px solid var(--rim);font-size:12px;
+}
+.m-earn-row:last-of-type{border-bottom:none;margin-bottom:6px;}
+.m-earn-desc{color:var(--fog);}
+.m-earn-val{font-family:'DM Mono',monospace;font-weight:500;}
+.m-earn-val.hit{color:var(--gold);}
+.m-earn-val.miss{color:var(--muted);}
+.m-total{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:9px 12px;border-radius:8px;margin-top:2px;
+}
+.m-total-A{background:rgba(235,178,113,.07);}
+.m-total-B{background:rgba(125,212,192,.06);}
+.m-total-label{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
+.m-total-val{font-family:'DM Mono',monospace;font-size:20px;font-weight:500;}
+.m-total-A .m-total-val{color:var(--gold);}
+.m-total-B .m-total-val{color:#7dd4c0;}
+ 
+/* HISTÓRICO */
+.kpi-row{display:flex;gap:7px;margin-bottom:14px;}
+.kpi{
+  flex:1;background:var(--surface);border:1px solid var(--rim);
+  border-radius:10px;padding:12px;text-align:center;
+}
+.kpi-n{font-family:'DM Mono',monospace;font-size:24px;font-weight:500;color:var(--gold);line-height:1;}
+.kpi-l{font-size:9px;color:var(--fog);letter-spacing:1px;text-transform:uppercase;margin-top:4px;}
+ 
+/* TOAST */
+.toast{
+  position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(14px);
+  background:var(--gold);color:var(--bg);
+  font-size:12px;font-weight:700;letter-spacing:.5px;
+  padding:9px 20px;border-radius:99px;
+  opacity:0;transition:all .3s;pointer-events:none;z-index:10000;white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+ 
+/* COMMISSIONS INFO */
+.comm-info{
+  background:rgba(235,178,113,.05);border:1px solid rgba(235,178,113,.15);
+  border-radius:9px;padding:10px 13px;margin-top:10px;
+  font-size:11px;color:var(--fog);line-height:1.6;
+}
+.comm-info strong{color:var(--cream);font-weight:600;}
+ 
+@keyframes fadeDown{from{opacity:0;transform:translateY(-10px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+</style>
+</head>
+<body>
+<div class="shell">
+ 
+<div class="topbar">
+  <div class="brand">
+    <div class="brand-logo">
+      <span class="brand-logo-f">F</span>
+    </div>
+    <div>
+      <div class="brand-name">Francisco <em>Investe</em></div>
+      <div class="brand-sub">SDR Dashboard</div>
+    </div>
+  </div>
+  <div class="week-pill">
+    <button onclick="changeWeek(-1)">‹</button>
+    <span id="weekLabel">–</span>
+    <button onclick="changeWeek(1)">›</button>
+  </div>
+</div>
+ 
+<div class="nav">
+  <button class="nav-btn active" onclick="goTab('semana',this)">Semana</button>
+  <button class="nav-btn" onclick="goTab('mensal',this)">Mensal</button>
+  <button class="nav-btn" onclick="goTab('historico',this)">Histórico</button>
+</div>
+ 
+<!-- SEMANA -->
+<div class="section active" id="sec-semana">
+ 
+  <div class="ranking-card">
+    <div class="ranking-label">Ranking da Semana</div>
+    <div class="ranking-row" id="rankRow"></div>
+  </div>
+ 
+  <div class="sdr-wrap">
+    <div class="sdr-header-row">
+      <div class="sdr-chip">
+        <div class="sdr-dot dot-A"></div>
+        <span class="sdr-chip-name" id="sdrNameA"></span>
+        <button class="rename-btn" onclick="startRename('A')" title="Renomear">✎</button>
+      </div>
+      <span class="qual-badge" id="qualBadgeA"></span>
+    </div>
+    <div class="sdr-card">
+      <div class="stats-row">
+        <div class="stat"><div class="stat-n c-gold" id="ag_A">0</div><div class="stat-lbl">Agendadas</div></div>
+        <div class="stat"><div class="stat-n c-teal" id="co_A">0</div><div class="stat-lbl">Compareceu</div></div>
+        <div class="stat"><div class="stat-n c-cream" id="ve_A">0</div><div class="stat-lbl">Vendas</div></div>
+      </div>
+      <div id="earnA"></div>
+    </div>
+  </div>
+ 
+  <div class="sdr-wrap">
+    <div class="sdr-header-row">
+      <div class="sdr-chip">
+        <div class="sdr-dot dot-B"></div>
+        <span class="sdr-chip-name" id="sdrNameB"></span>
+        <button class="rename-btn" onclick="startRename('B')" title="Renomear">✎</button>
+      </div>
+      <span class="qual-badge" id="qualBadgeB"></span>
+    </div>
+    <div class="sdr-card">
+      <div class="stats-row">
+        <div class="stat"><div class="stat-n c-gold" id="ag_B">0</div><div class="stat-lbl">Agendadas</div></div>
+        <div class="stat"><div class="stat-n c-teal" id="co_B">0</div><div class="stat-lbl">Compareceu</div></div>
+        <div class="stat"><div class="stat-n c-cream" id="ve_B">0</div><div class="stat-lbl">Vendas</div></div>
+      </div>
+      <div id="earnB"></div>
+    </div>
+  </div>
+ 
+  <div class="quick-add">
+    <div class="qa-label">Registrar Call</div>
+    <div class="qa-sdr-tabs">
+      <button class="qa-sdr-btn" id="qa-btn-A" onclick="selectSDR('A')">SDR 1</button>
+      <button class="qa-sdr-btn" id="qa-btn-B" onclick="selectSDR('B')">SDR 2</button>
+    </div>
+    <div class="qa-row">
+      <div class="qa-field">
+        <label>Nome do Lead</label>
+        <input class="qa-input" id="qa-lead" placeholder="Ex: João Silva" autocomplete="off">
+      </div>
+    </div>
+    <div class="qa-row">
+      <div class="qa-field">
+        <label>Data do Agendamento</label>
+        <input class="qa-input" id="qa-date" type="date">
+      </div>
+      <div class="qa-field">
+        <label>Horário</label>
+        <input class="qa-input" id="qa-time" type="time">
+      </div>
+    </div>
+    <div class="qa-types">
+      <button class="qa-type t-agendada" id="qa-t-agendada" onclick="selectType('agendada')">📅 Agendada</button>
+      <button class="qa-type t-compareceu" id="qa-t-compareceu" onclick="selectType('compareceu')">✅ Compareceu</button>
+      <button class="qa-type t-vendeu" id="qa-t-vendeu" onclick="selectType('vendeu')">🏆 Venda</button>
+    </div>
+    <button class="qa-submit" onclick="addCall()">Registrar</button>
+    <div class="comm-info">
+      <strong>Seg–Sex:</strong> R$10 compareceu · R$20 venda &nbsp;|&nbsp;
+      <strong>Sáb–Dom:</strong> R$20 compareceu · R$40 venda
+    </div>
+  </div>
+ 
+  <div class="log-header">Atividade da Semana</div>
+  <div id="weekLog"></div>
+</div>
+ 
+<!-- MENSAL -->
+<div class="section" id="sec-mensal">
+  <div class="month-nav">
+    <button onclick="changeMonth(-1)">‹</button>
+    <span id="monthLabel">–</span>
+    <button onclick="changeMonth(1)">›</button>
+  </div>
+  <div class="section-title">Bônus da Empresa</div>
+  <div class="profit-block">
+    <h4>💼 Lucro Líquido do Mês</h4>
+    <input class="profit-input" id="profitInput" type="number" placeholder="0" oninput="saveProfitAndRender()">
+    <div class="tier-row" id="tierRow"></div>
+  </div>
+  <div class="section-title">Performance Mensal</div>
+  <div id="monthlySdrs"></div>
+</div>
+ 
+<!-- HISTÓRICO -->
+<div class="section" id="sec-historico">
+  <div class="kpi-row" id="kpiRow"></div>
+  <div class="log-header">Todas as Calls</div>
+  <div id="fullLog"></div>
+</div>
+ 
+</div>
+<div class="toast" id="toast"></div>
+ 
+<script>
+const DEFAULT_NAMES={A:'SDR 1',B:'SDR 2'};
+const FIXED=2000, MIN_Q=12, WEEK_PRIZE=150;
+const POINTS={agendada:1,compareceu:2,vendeu:3};
+const COMM_CO_WD=10,COMM_VE_WD=20,COMM_CO_WE=20,COMM_VE_WE=40;
+ 
+let S=JSON.parse(localStorage.getItem('fi_v3')||'{}');
+if(!S.calls)   S.calls=[];
+if(!S.profits) S.profits={};
+if(!S.week)    S.week=weekKey(new Date());
+if(!S.month)   S.month=monthKey(new Date());
+if(!S.names)   S.names={A:'SDR 1',B:'SDR 2'};
+function NAMES(s){return S.names[s]||DEFAULT_NAMES[s];}
+let qSdr='A',qType='agendada';
+function save(){localStorage.setItem('fi_v3',JSON.stringify(S));}
+ 
+function weekKey(d){
+  const day=new Date(d);day.setHours(0,0,0,0);
+  const mon=new Date(day);mon.setDate(day.getDate()-((day.getDay()+6)%7));
+  return mon.toISOString().slice(0,10);
+}
+function monthKey(d){return(d.toISOString?d.toISOString():String(d)).slice(0,7);}
+function weekStr(k){
+  const s=new Date(k+'T12:00:00'),e=new Date(s);e.setDate(s.getDate()+6);
+  const f=d=>d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
+  return f(s)+'–'+f(e);
+}
+function monthStr(k){
+  const [y,m]=k.split('-');
+  return new Date(y,m-1,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'}).toUpperCase();
+}
+function addWeeks(k,n){const d=new Date(k+'T12:00:00');d.setDate(d.getDate()+n*7);return weekKey(d);}
+function addMonths(k,n){const [y,m]=k.split('-').map(Number);return monthKey(new Date(y,m-1+n,1));}
+function w2m(k){return k.slice(0,7);}
+function isWeekend(iso){const d=new Date(iso);return d.getDay()===0||d.getDay()===6;}
+function fmtSched(date,time){
+  if(!date)return'';
+  const ds=new Date(date+'T12:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
+  return'📅 '+ds+(time?' às '+time:'');
+}
+function fmtR(n){return'R$\u00a0'+n.toLocaleString('pt-BR',{minimumFractionDigits:2});}
+ 
+function weekStats(week,sdr){
+  const calls=S.calls.filter(c=>c.week===week&&c.sdr===sdr);
+  let ag=0,co=0,ve=0,commCo=0,commVe=0;
+  calls.forEach(c=>{
+    const we=isWeekend(c.ts);
+    const rCo=we?COMM_CO_WE:COMM_CO_WD;
+    const rVe=we?COMM_VE_WE:COMM_VE_WD;
+    if(c.type==='agendada')ag++;
+    else if(c.type==='compareceu'){co++;ag++;commCo+=rCo;}
+    else if(c.type==='vendeu'){ve++;co++;ag++;commCo+=rCo;commVe+=rVe;}
+  });
+  return{ag,co,ve,commCo,commVe,pts:ag*1+co*2+ve*3,calls};
+}
+function monthStats(month,sdr){
+  const calls=S.calls.filter(c=>c.month===month&&c.sdr===sdr);
+  let ag=0,co=0,ve=0,commCo=0,commVe=0;
+  calls.forEach(c=>{
+    const we=isWeekend(c.ts);
+    const rCo=we?COMM_CO_WE:COMM_CO_WD;
+    const rVe=we?COMM_VE_WE:COMM_VE_WD;
+    if(c.type==='agendada')ag++;
+    else if(c.type==='compareceu'){co++;ag++;commCo+=rCo;}
+    else if(c.type==='vendeu'){ve++;co++;ag++;commCo+=rCo;commVe+=rVe;}
+  });
+  return{ag,co,ve,commCo,commVe,total:calls.length};
+}
+function profitBonus(p){
+  if(p>=60000)return 1200;
+  if(p>=50000)return 900;
+  if(p>=40000)return 600;
+  if(p>=30000)return 300;
+  return 0;
+}
+ 
+function changeWeek(n){S.week=addWeeks(S.week,n);save();renderWeek();}
+function changeMonth(n){S.month=addMonths(S.month,n);save();renderMonthly();}
+function saveProfitAndRender(){
+  const v=parseFloat(document.getElementById('profitInput').value)||0;
+  S.profits[S.month]=v;save();renderMonthly();
+}
+function selectSDR(s){
+  qSdr=s;
+  ['A','B'].forEach(x=>{
+    const b=document.getElementById('qa-btn-'+x);
+    b.className='qa-sdr-btn'+(x===s?' sel-'+x:'');
+    b.textContent=NAMES(x);
+  });
+}
+function selectType(t){
+  qType=t;
+  ['agendada','compareceu','vendeu'].forEach(x=>{
+    document.getElementById('qa-t-'+x).className='qa-type t-'+x+(x===t?' sel':'');
+  });
+}
+function addCall(){
+  const lead=document.getElementById('qa-lead').value.trim()||'–';
+  const schedDate=document.getElementById('qa-date').value||'';
+  const schedTime=document.getElementById('qa-time').value||'';
+  S.calls.push({
+    id:Date.now(),week:S.week,month:w2m(S.week),
+    sdr:qSdr,lead,type:qType,schedDate,schedTime,
+    ts:new Date().toISOString()
+  });
+  save();
+  document.getElementById('qa-lead').value='';
+  document.getElementById('qa-date').value='';
+  document.getElementById('qa-time').value='';
+  showToast('Call registrada +'+POINTS[qType]+'pt');
+  renderWeek();renderHistorico();
+}
+function removeCall(id){
+  S.calls=S.calls.filter(c=>c.id!==id);
+  save();renderWeek();renderHistorico();
+}
+function updateCallType(id,newType){
+  const c=S.calls.find(c=>c.id===id);
+  if(!c)return;
+  c.type=newType;save();
+  showToast('Status atualizado ✓');
+  renderWeek();renderHistorico();
+}
+function toggleEdit(id){
+  const el=document.getElementById('edit-'+id);
+  if(el)el.classList.toggle('open');
+}
+function goTab(t,btn){
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('sec-'+t).classList.add('active');
+  if(t==='mensal')renderMonthly();
+  if(t==='historico')renderHistorico();
+}
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2200);
+}
+function startRename(sdr){
+  const span=document.getElementById('sdrName'+sdr);
+  const cur=S.names[sdr];
+  const inp=document.createElement('input');
+  inp.className='rename-input';inp.value=cur;inp.maxLength=20;
+  span.replaceWith(inp);inp.focus();inp.select();
+  const finish=()=>{
+    const val=inp.value.trim()||DEFAULT_NAMES[sdr];
+    S.names[sdr]=val;save();
+    const ns=document.createElement('span');
+    ns.className='sdr-chip-name';ns.id='sdrName'+sdr;ns.textContent=val;
+    inp.replaceWith(ns);
+    selectSDR(qSdr);renderWeek();renderHistorico();
+    showToast('Nome atualizado ✓');
+  };
+  inp.addEventListener('blur',finish);
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter')inp.blur();if(e.key==='Escape'){inp.value=cur;inp.blur();}});
+}
+ 
+function renderWeek(){
+  document.getElementById('weekLabel').textContent=weekStr(S.week);
+  const sA=weekStats(S.week,'A'),sB=weekStats(S.week,'B');
+  const aQ=sA.co>=MIN_Q,bQ=sB.co>=MIN_Q;
+  let winA=false,winB=false;
+  if(aQ&&bQ){winA=sA.pts>sB.pts;winB=sB.pts>sA.pts;}
+  else if(aQ)winA=true;else if(bQ)winB=true;
+ 
+  const ranked=[
+    {sdr:'A',name:NAMES('A'),pts:sA.pts,qual:aQ,win:winA},
+    {sdr:'B',name:NAMES('B'),pts:sB.pts,qual:bQ,win:winB}
+  ].sort((a,b)=>b.pts-a.pts);
+  document.getElementById('rankRow').innerHTML=ranked.map((r,i)=>`
+    <div class="rank-item">
+      <div class="rank-pos">${i===0?'🥇 1º lugar':'🥈 2º lugar'}</div>
+      <div class="rank-name">${r.name}</div>
+      <div><span class="rank-pts">${r.pts}</span><span class="rank-pts-lbl">pts</span></div>
+      ${i===0&&r.qual?`<div class="rank-prize">💰 ${fmtR(WEEK_PRIZE)}</div>`
+        :i===0&&!r.qual?`<div class="rank-warn">⚠ Mín. ${MIN_Q} calls</div>`
+        :'<div class="rank-no-prize">Sem premiação</div>'}
+    </div>
+  `).join('');
+ 
+  [['A',sA,winA],['B',sB,winB]].forEach(([sdr,s,win])=>{
+    document.getElementById('ag_'+sdr).textContent=s.ag;
+    document.getElementById('co_'+sdr).textContent=s.co;
+    document.getElementById('ve_'+sdr).textContent=s.ve;
+    const qok=s.co>=MIN_Q;
+    const qb=document.getElementById('qualBadge'+sdr);
+    qb.className='qual-badge '+(qok?'qual-ok':'qual-no');
+    qb.textContent=qok?'✓ Qualificado':'⚠ '+s.co+'/'+MIN_Q;
+    const wPrize=(win&&qok)?WEEK_PRIZE:0;
+    const totalW=s.commCo+s.commVe+wPrize;
+    const color=sdr==='A'?'var(--gold)':'#7dd4c0';
+    document.getElementById('earn'+sdr).innerHTML=`
+      <div class="earn-row"><span class="earn-desc">Comissão comparecimentos</span><span class="earn-val">${fmtR(s.commCo)}</span></div>
+      <div class="earn-row"><span class="earn-desc">Comissão vendas</span><span class="earn-val">${fmtR(s.commVe)}</span></div>
+      ${wPrize?`<div class="earn-row"><span class="earn-desc">🏆 Prêmio 1º lugar</span><span class="earn-val" style="color:var(--gold)">${fmtR(wPrize)}</span></div>`:''}
+      <div class="earn-total-row">
+        <span class="earn-total-label">Variável Semana</span>
+        <span class="earn-total-val" style="color:${color}">${fmtR(totalW)}</span>
+      </div>
+    `;
+  });
+ 
+  const calls=[...S.calls].filter(c=>c.week===S.week).sort((a,b)=>b.ts.localeCompare(a.ts));
+  const logEl=document.getElementById('weekLog');
+  if(!calls.length){logEl.innerHTML='<div class="empty-state"><div class="emoji">📋</div>Nenhuma call esta semana ainda.</div>';return;}
+  logEl.innerHTML=calls.map(c=>{
+    const we=isWeekend(c.ts);
+    const sched=fmtSched(c.schedDate,c.schedTime);
+    const canEdit=c.type==='agendada';
+    return`<div class="log-item">
+      <div class="log-item-main">
+        <div class="log-sdr-dot ${c.sdr==='A'?'dot-A':'dot-B'}"></div>
+        <div class="log-info">
+          <div class="log-lead">${c.lead}</div>
+          <div class="log-meta">${NAMES(c.sdr)} · ${new Date(c.ts).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</div>
+          ${sched?`<div class="log-sched">${sched}</div>`:''}
+        </div>
+        <div class="log-actions">
+          ${we?'<span class="wknd-tag">FDS</span>':''}
+          <span class="log-badge b-${c.type}">${c.type}</span>
+          <span class="log-pts">+${POINTS[c.type]}pt</span>
+          ${canEdit?`<button class="edit-toggle" onclick="toggleEdit(${c.id})" title="Atualizar">⋯</button>`:''}
+          <button class="log-del" onclick="removeCall(${c.id})">×</button>
+        </div>
+      </div>
+      ${canEdit?`<div class="log-edit-strip" id="edit-${c.id}">
+        <div class="edit-lbl">Atualizar status →</div>
+        <button class="edit-btn" onclick="updateCallType(${c.id},'compareceu')">✅ Compareceu</button>
+        <button class="edit-btn" onclick="updateCallType(${c.id},'vendeu')">🏆 Venda</button>
+      </div>`:''}
+    </div>`;
+  }).join('');
+}
+ 
+function renderMonthly(){
+  document.getElementById('monthLabel').textContent=monthStr(S.month);
+  const profit=S.profits[S.month]||0;
+  const inp=document.getElementById('profitInput');
+  if(inp&&!inp.matches(':focus'))inp.value=profit||'';
+ 
+  const tiers=[{t:30000,p:300},{t:40000,p:600},{t:50000,p:900},{t:60000,p:1200}];
+  const hitT=[...tiers].reverse().find(x=>profit>=x.t);
+  document.getElementById('tierRow').innerHTML=tiers.map(ti=>`
+    <div class="tier ${hitT===ti?'hit':''}">
+      <div class="tier-target">R$${(ti.t/1000).toFixed(0)}k</div>
+      <div class="tier-prize">${fmtR(ti.p)}</div>
+      ${hitT===ti?'<div class="tier-check">✓</div>':''}
+    </div>
+  `).join('');
+ 
+  const pb=profitBonus(profit);
+  document.getElementById('monthlySdrs').innerHTML=['A','B'].map(sdr=>{
+    const s=monthStats(S.month,sdr);
+    const vol=s.co>=40?300:s.co>=25?150:0;
+    const total=FIXED+s.commCo+s.commVe+vol+pb;
+    const p25=Math.min(s.co/25*100,100),p40=Math.min(s.co/40*100,100);
+    const color=sdr==='A'?'var(--gold)':'#7dd4c0';
+    const dot=sdr==='A'?'dot-A':'dot-B';
+    return`<div class="sdr-monthly">
+      <h4><span class="sdr-dot ${dot}"></span>${NAMES(sdr)}</h4>
+      <div class="prog-item">
+        <div class="prog-top"><span class="prog-desc">Meta 25 calls → R$150</span><span class="prog-count" style="color:${color}">${s.co}/25</span></div>
+        <div class="prog-bar"><div class="prog-fill fill-${sdr}" style="width:${p25}%"></div></div>
+      </div>
+      <div class="prog-item">
+        <div class="prog-top"><span class="prog-desc">Meta 40 calls → R$300</span><span class="prog-count" style="color:${color}">${s.co}/40</span></div>
+        <div class="prog-bar"><div class="prog-fill fill-${sdr}" style="width:${p40}%"></div></div>
+      </div>
+      <div class="m-earn-row"><span class="m-earn-desc">Salário base</span><span class="m-earn-val">${fmtR(FIXED)}</span></div>
+      <div class="m-earn-row"><span class="m-earn-desc">Comissão comparecimentos</span><span class="m-earn-val">${fmtR(s.commCo)}</span></div>
+      <div class="m-earn-row"><span class="m-earn-desc">Comissão vendas</span><span class="m-earn-val">${fmtR(s.commVe)}</span></div>
+      <div class="m-earn-row"><span class="m-earn-desc">Bônus volume</span><span class="m-earn-val ${vol?'hit':'miss'}">${vol?fmtR(vol):'—'}</span></div>
+      <div class="m-earn-row"><span class="m-earn-desc">Bônus empresa</span><span class="m-earn-val ${pb?'hit':'miss'}">${pb?fmtR(pb):profit>0?'—':'Aguardando'}</span></div>
+      <div class="m-total m-total-${sdr}">
+        <span class="m-total-label">Total Mensal</span>
+        <span class="m-total-val">${fmtR(total)}</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+ 
+function renderHistorico(){
+  const all=S.calls;
+  const coA=all.filter(c=>c.sdr==='A'&&c.type!=='agendada').length;
+  const coB=all.filter(c=>c.sdr==='B'&&c.type!=='agendada').length;
+  const veA=all.filter(c=>c.sdr==='A'&&c.type==='vendeu').length;
+  const veB=all.filter(c=>c.sdr==='B'&&c.type==='vendeu').length;
+  const conv=(coA+coB)>0?Math.round((veA+veB)/(coA+coB)*100):0;
+  document.getElementById('kpiRow').innerHTML=`
+    <div class="kpi"><div class="kpi-n">${all.length}</div><div class="kpi-l">Total</div></div>
+    <div class="kpi"><div class="kpi-n" style="color:var(--gold)">${coA}</div><div class="kpi-l">${NAMES('A')}</div></div>
+    <div class="kpi"><div class="kpi-n" style="color:#7dd4c0">${coB}</div><div class="kpi-l">${NAMES('B')}</div></div>
+    <div class="kpi"><div class="kpi-n">${conv}%</div><div class="kpi-l">Conversão</div></div>
+  `;
+  const sorted=[...all].sort((a,b)=>b.ts.localeCompare(a.ts));
+  const logEl=document.getElementById('fullLog');
+  if(!sorted.length){logEl.innerHTML='<div class="empty-state"><div class="emoji">🗂</div>Nenhuma call registrada ainda.</div>';return;}
+  logEl.innerHTML=sorted.map(c=>{
+    const sched=fmtSched(c.schedDate,c.schedTime);
+    const we=isWeekend(c.ts);
+    return`<div class="log-item">
+      <div class="log-item-main">
+        <div class="log-sdr-dot ${c.sdr==='A'?'dot-A':'dot-B'}"></div>
+        <div class="log-info">
+          <div class="log-lead">${c.lead}</div>
+          <div class="log-meta">${NAMES(c.sdr)} · ${new Date(c.ts).toLocaleDateString('pt-BR')} · Sem ${weekStr(c.week)}</div>
+          ${sched?`<div class="log-sched">${sched}</div>`:''}
+        </div>
+        <div class="log-actions">
+          ${we?'<span class="wknd-tag">FDS</span>':''}
+          <span class="log-badge b-${c.type}">${c.type}</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+ 
+document.getElementById('sdrNameA').textContent=NAMES('A');
+document.getElementById('sdrNameB').textContent=NAMES('B');
+selectSDR('A');
+selectType('agendada');
+renderWeek();
+</script>
+</body>
+</html>
